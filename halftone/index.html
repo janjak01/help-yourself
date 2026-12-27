@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>halftone</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="halftone.css">
+<style>
+  body { margin: 0 auto; max-width: 909px; padding: 24px 16px; font: 15px/1.5 system-ui, sans-serif; color: #181818; background: #fff; }
+  .book { position: relative; height: 320px; border: 1px solid; overflow: hidden; }
+  .book > section { position: absolute; inset: 0; padding: 24px; background: #fff; }
+  .book > .dark { color: #e6e6e1; background: #181818; }
+  .book > [hidden] { display: none; }
+  button { font: inherit; min-height: 44px; padding: 0 16px; }
+</style>
+<p><button type="button" data-start disabled>Start</button> <button type="button" data-stop disabled>Stop</button></p>
+<div class="halftone">
+  <img src="dunes.webp" width="1818" height="1030" alt="Dunes under a clear sky">
+  <img src="moon.webp" width="1818" height="1030" alt="The Moon, on black">
+</div>
+<p><button type="button" data-play="appear" disabled>Reveal</button> <button type="button" data-play="wave" disabled>Wave</button> <button type="button" data-play="full" disabled>Full</button></p>
+<div class="book">
+  <section><h2>Chapter one</h2><p>The quick brown fox jumps over the lazy dog.</p></section>
+  <section hidden><h2>Chapter two</h2><p>Pack my box with five dozen liquor jugs.</p></section>
+  <section class="dark" hidden><h2>Chapter three</h2><p>Sphinx of black quartz, judge my vow.</p></section>
+</div>
+<p><button type="button" data-page="wave">Next page, in a wave</button> <button type="button" data-page="full">Next page, in black</button></p>
+<script type="module">
+  import { startHalftone } from './halftone.js';
+  import { TIME, layDots } from './pages.js';
+
+  let halftone = null;
+  const start = () => { halftone = startHalftone(document.querySelector('.halftone')); toggle(); };
+  const stop = () => { halftone.stop(); halftone = null; toggle(); };
+
+  const button = (name) => document.querySelector(`[data-${name}]`);
+  const toggle = () => {
+    button('start').disabled = !!halftone;
+    button('stop').disabled = !halftone;
+    document.querySelectorAll('[data-play]').forEach((one) => { one.disabled = !halftone; });
+  };
+  button('start').onclick = start;
+  button('stop').onclick = stop;
+  document.querySelectorAll('[data-play]').forEach((one) => { one.onclick = () => halftone[one.dataset.play](); });
+  start();
+
+  // Between two pages.
+  const pages = [...document.querySelectorAll('.book > section')];
+  const dots = layDots(document.querySelector('.book'));
+  let at = 0;
+  let turn = 0;
+  document.querySelectorAll('[data-page]').forEach((one) => {
+    one.onclick = () => {
+      const effect = one.dataset.page;
+      const from = effect === 'wave' ? at % 2 : Math.min(at, 1);
+      const to = effect === 'wave' ? 1 - from : 2;
+      const mine = ++turn;
+      const begin = performance.now();
+      dots.clear();
+      pages.forEach((page, i) => { page.hidden = i !== from; });
+      at = to;
+      const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(function step(now) {
+        if (mine !== turn) return;
+        const k = quick ? 1 : Math.min(1, Math.max(0.001, (now - begin) / 1000 / TIME[effect]));
+        dots.draw(effect, k, pages[from], pages[to], '#181818');
+        if (k < 1) requestAnimationFrame(step);
+      });
+    };
+  });
+</script>
+</html>

@@ -1,0 +1,19 @@
+/* Year Counter, by Simon Regniault. MIT License. */
+/* --year-counter-top: the room taken by whatever already sticks to the top. */
+.year-counter__band {
+  position: sticky;
+  top: var(--year-counter-top, 0px);
+  z-index: 1;
+  padding: 12px 0;
+  background: var(--year-counter-ground, Canvas);
+  border-bottom: 1px solid;
+}
+.year-counter__year {
+  display: block;
+  font-size: clamp(60px, 17vw, 130px);
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;   /* a figure that changes never moves the others */
+}
+.year-counter__year > span { display: inline-block; }
+.year-counter__caption { display: block; margin-top: 8px; }

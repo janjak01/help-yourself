@@ -1,0 +1,118 @@
+/* Design System, by Simon Regniault. MIT License. */
+/* design-system.css: colours, spacing, grid, type and motion, as CSS variables.
+   Nothing here styles an element. Load it first, then use the names. */
+
+:root {
+  /* ---------- Colours ----------
+     The palette is fixed. The roles below it are what your styles should use:
+     a dark area swaps the roles, never the palette. */
+  --palette-ink: #0a0a0a;
+  --palette-white: #ffffff;
+  --palette-pale: #f2f2f2;
+  --palette-grey: #6f6f6b;            /* 4.5:1 on --palette-pale: do not lighten either */
+  --palette-anthracite: #181818;
+  --palette-off-white: #e6e6e1;
+  --palette-grey-on-dark: #9a9a95;
+  --palette-accent: #733160;
+  --palette-accent-on-dark: #c586b7;
+
+  --ink: var(--palette-ink);          /* text, rules */
+  --ground: var(--palette-white);     /* the page */
+  --pale: var(--palette-pale);        /* a quiet panel */
+  --grey: var(--palette-grey);        /* notes, secondary text */
+  --accent: var(--palette-accent);    /* hover, focus, active: nothing else */
+
+  /* ---------- Spacing: one scale ---------- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-200: 200px;
+  --space-section: var(--space-120);  /* between two sections; 200px from 768px */
+
+  /* ---------- Grid: twelve columns ----------
+     display: grid; grid-template-columns: var(--columns);
+     column-gap: var(--gutter); padding-inline: var(--margin); */
+  --margin: 16px;
+  --gutter: 16px;
+  --columns: repeat(12, minmax(0, 1fr));
+
+  /* ---------- Type ----------
+     Text for reading and for the interface, display for what is set large. */
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-text);
+
+  --fs-micro: 0.59375rem;             /* counts in superscript */
+  --fs-ui: 0.8125rem;                 /* labels, links, captions */
+  --fs-read: 0.9375rem;               /* long text; 14px from 768px */
+  --fs-title: 1.75rem;
+  --fs-intro: clamp(1.25rem, 5.9vw, 1.5rem);
+  --fs-sentence: 2rem;                /* quotes; 40px from 768px */
+  --fs-word: clamp(3.5rem, 6.1vw, 5.5rem);
+  --fs-figure: clamp(7.5rem, 34vw, 16.25rem);
+
+  --lh-ui: 1.42;
+  --lh-read: 1.45;                    /* 1.5 from 768px */
+  --lh-title: 1.15;
+  --lh-intro: 1.08;
+  --lh-sentence: 1.05;
+  --lh-word: 1;
+  --lh-figure: 0.8;
+
+  --ls-title: -0.015em;               /* the larger the text, the tighter */
+  --ls-word: -0.025em;
+  --ls-figure: -0.045em;
+
+  /* ---------- Lines and shapes ---------- */
+  --rule: 1px;
+  --round: 999px;                     /* what one handles is round; what belongs to the page is square */
+  --target: 44px;                     /* the smallest touch target */
+
+  /* ---------- Motion: one curve, a few durations ----------
+     Most of the way in the first third, then a short settling. No overshoot. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration-quick: 150ms;            /* every closing, every fade */
+  --duration-set: 320ms;              /* a small panel opens */
+  --duration-ample: 450ms;            /* a page or a large panel moves */
+  --duration-slow: 700ms;             /* an arrival, once */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-read: 0.875rem;
+    --lh-read: 1.5;
+    --fs-intro: 1.75rem;
+    --fs-sentence: 2.5rem;
+    --space-section: var(--space-200);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root { --fs-intro: clamp(1.5rem, 2.1vw, 2.75rem); --lh-intro: 1.02; }
+}
+
+/* A dark area: put data-ground="dark" on any element. */
+[data-ground="dark"] {
+  --ink: var(--palette-off-white);
+  --ground: var(--palette-anthracite);
+  --pale: #2b2b2a;
+  --grey: var(--palette-grey-on-dark);
+  --accent: var(--palette-accent-on-dark);
+}
+
+/* Without motion, the durations are zero: styles that use them need no other rule. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-quick: 0ms;
+    --duration-set: 0ms;
+    --duration-ample: 0ms;
+    --duration-slow: 0ms;
+  }
+}

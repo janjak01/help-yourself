@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>photocopier</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="photocopier.css">
+<style>
+  body { margin: 0 auto; max-width: 640px; padding: 24px 16px; font: 15px/1.5 system-ui, sans-serif; color: #0a0a0a; background: #fff; }
+  button, select, input { font: inherit; min-height: 44px; padding: 0 16px; }
+  input { padding: 8px 0; max-width: 100%; box-sizing: border-box; }
+  p { margin: 0 0 16px; }
+  .copier__glass, .copier__sheet { border: 1px solid; }
+</style>
+<p><button type="button" data-start disabled>Start</button> <button type="button" data-stop disabled>Stop</button></p>
+<fieldset disabled style="border: 0; margin: 0; padding: 0">
+  <p><button type="button" data-camera>Camera</button> <label>Image <input type="file" accept="image/*"></label></p>
+  <p>
+    <button type="button" data-scan>Scan</button>
+    <select aria-label="Finish"><option>dots<option>lines<option>toner</select>
+    <button type="button" data-reset>Reset</button>
+    <button type="button" data-save>Save</button>
+  </p>
+</fieldset>
+<p role="status">&nbsp;</p>
+<div class="copier">
+  <div class="copier__glass"></div>
+  <div class="copier__sheet"></div>
+</div>
+<script type="module">
+  import { startCopier } from './photocopier.js';
+
+  const $ = (selector) => document.querySelector(selector);
+  let copier = null;
+
+  const say = (text) => { $('[role=status]').textContent = text; };
+  const photo = new Image();
+  photo.src = 'portrait.webp';
+  const start = async () => {
+    copier = startCopier($('.copier'), {
+      finish: $('select').value,
+      onState: (state, reason) => say(reason ? `${state}: ${reason}` : state),
+    });
+    toggle();
+    await photo.decode();
+    await copier?.useImage(photo, { exact: true, tone: [0.72, 0.8, 0.17, 0.6] });
+    copier?.scan();
+  };
+  const stop = () => { copier.stop(); copier = null; toggle(); say('\u00a0'); };
+  const toggle = () => { $('[data-start]').disabled = !!copier; $('[data-stop]').disabled = $('fieldset').disabled = !copier; };
+
+  const save = async () => {
+    const blob = await copier.toBlob();
+    if (!blob) return;
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'copy.png' });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+
+  $('[data-start]').onclick = start;
+  $('[data-stop]').onclick = stop;
+  $('[data-camera]').onclick = () => copier.openCamera().catch((error) => say(`camera: ${error.reason}`));
+  $('[data-scan]').onclick = () => { $('.copier canvas').focus({ preventScroll: true }); copier.scan(); };
+  $('[data-reset]').onclick = () => copier.reset();
+  $('[data-save]').onclick = save;
+  $('select').onchange = () => copier.scan({ finish: $('select').value });
+  $('input').onchange = () => { const [file] = $('input').files; if (file) copier.useImage(file).catch(() => say('this file is not an image')); };
+  start();
+</script>
+</html>

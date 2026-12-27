@@ -1,0 +1,17 @@
+/* Photocopier, by Simon Regniault. MIT License. */
+/* The glass and the copy, side by side: put them anywhere in the element. Both are sheets of 3:4; the glass may be wider,
+   the original stays in its middle. The padding of the glass is the air around the original. */
+.copier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.copier__glass,
+.copier__sheet { position: relative; box-sizing: border-box; aspect-ratio: 3 / 4; overflow: hidden; }
+.copier__glass { background: #f2f2f2; }
+.copier__glass > canvas,
+.copier__sheet > canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; }
+
+/* A finger can still scroll the page up and down; from side to side, it moves the original. */
+.copier__glass > canvas { touch-action: pan-y; }
+.copier__glass > canvas:focus-visible { outline: 2px solid; outline-offset: -4px; }
+
+/* The bar that goes down the glass. */
+.copier__bar { position: absolute; left: 0; right: 0; top: 0; height: var(--copier-bar, 3px); background: currentColor; pointer-events: none; }
+.copier__bar[hidden] { display: none; }

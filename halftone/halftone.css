@@ -1,0 +1,13 @@
+/* Halftone, by Simon Regniault. MIT License. */
+/* The images lie one on top of the other; the frame takes the proportions you give it. The ink of the dots is the CSS
+   color of the element, the paper is its background. */
+.halftone { position: relative; overflow: hidden; aspect-ratio: var(--halftone-ratio, 16 / 9); color: #181818; background: #fff; }
+.halftone > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.halftone:not(.is-running) > img:not(:first-of-type),
+.halftone.is-running > img:not(.is-shown) { visibility: hidden; }
+.halftone__dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.halftone__dots[hidden] { display: none; }
+
+/* The dots between two pages (pages.js), over them. */
+.halftone-pages__dots { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.halftone-pages__dots[hidden] { display: none; }

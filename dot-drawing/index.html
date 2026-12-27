@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dot-drawing</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="dot-drawing.css">
+<style>
+  body { margin: 0 auto; max-width: 909px; padding: 24px 32px; font: 15px/1.5 system-ui, sans-serif; color: #0a0a0a; background: #fff; }
+  .tools button, .pick { font: inherit; min-height: 44px; padding: 0 16px; }
+  .dot-drawing { margin: 24px 0; }
+  @media (max-width: 767px) { .dot-drawing { --dot-drawing-ratio: 1; } }
+  .is-over .dot-drawing { outline: 1px dashed #6f6f6b; outline-offset: 4px; }
+  .pick { display: inline-flex; align-items: center; border: 1px solid #0a0a0a; border-radius: 22px; cursor: pointer; }
+  .pick:focus-within { outline: 2px solid; outline-offset: 2px; }
+  .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .note { color: #6f6f6b; }
+</style>
+<p class="tools"><button type="button" data-start disabled>Start</button> <button type="button" data-stop disabled>Stop</button></p>
+<button type="button" class="dot-drawing" aria-label="A dandelion clock, in points. Press to make it fall."></button>
+<p><label class="pick"><input type="file" accept="image/*">Drop your image</label></p>
+<p class="note" role="status">A portrait or an object on a light background works best. The image stays on your device.</p>
+<script type="module">
+  import { startDotDrawing } from './dot-drawing.js';
+  import { dandelion } from './dandelion.js';
+
+  const element = document.querySelector('.dot-drawing');
+  const input = document.querySelector('.pick input');
+  const status = document.querySelector('[role="status"]');
+  const quiet = status.textContent;
+  const messages = {
+    unreadable: 'This file cannot be read as an image. Try a JPEG, a PNG or an SVG.',
+    empty: 'There is nothing to draw in this image: it is one flat colour.',
+  };
+  let drawing = null;
+
+  const start = () => { drawing = startDotDrawing(element, { draw: dandelion }); toggle(); };
+  const stop = () => { drawing.stop(); drawing = null; toggle(); };
+  const show = async (file) => {
+    if (!file) return;
+    if (!drawing) start();
+    try {
+      await drawing.use(file);
+      element.setAttribute('aria-label', 'Your image, in points. Press to make it fall.');
+      status.textContent = quiet;
+    } catch (error) {
+      status.textContent = messages[error.reason] || messages.unreadable;
+    }
+  };
+
+  // A click, a finger or the keyboard; the same image can be chosen twice.
+  input.onchange = () => { show(input.files[0]); input.value = ''; };
+  // Dropped anywhere on the page: a miss must not open the file in the browser.
+  addEventListener('dragover', (event) => { event.preventDefault(); document.body.classList.add('is-over'); });
+  addEventListener('dragleave', (event) => { if (!event.relatedTarget) document.body.classList.remove('is-over'); });
+  addEventListener('drop', (event) => {
+    event.preventDefault();
+    document.body.classList.remove('is-over');
+    show(event.dataTransfer.files[0]);
+  });
+
+  const button = (name) => document.querySelector(`[data-${name}]`);
+  const toggle = () => { button('start').disabled = !!drawing; button('stop').disabled = !drawing; };
+  button('start').onclick = start;
+  button('stop').onclick = stop;
+  start();
+</script>
+</html>

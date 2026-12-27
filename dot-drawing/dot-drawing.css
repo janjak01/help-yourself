@@ -1,0 +1,20 @@
+/* Dot Drawing, by Simon Regniault. MIT License. */
+/* The element: usually a button. Its points take its CSS color. A finger that slides brushes them; up and down, it
+   still scrolls the page. */
+.dot-drawing {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--dot-drawing-ratio, 16 / 9);
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.dot-drawing > img { display: block; width: 100%; height: 100%; }
+.dot-drawing.is-running > img { visibility: hidden; }
+.dot-drawing:focus-visible { outline: 2px solid; outline-offset: 4px; }
+.dot-drawing__points { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

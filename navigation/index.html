@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>navigation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="navigation.css">
+<style>
+  body { margin: 0; font: 18px/1.6 system-ui, sans-serif; color: #181818; background: #fff; }
+  .pill-nav { font-size: 15px; }
+  .tools { margin: 0; padding: 72px 24px 24px; }
+  .tools button { font: 15px/1.5 system-ui, sans-serif; min-height: 44px; padding: 0 16px; }
+  main { position: relative; }
+  section { box-sizing: border-box; min-height: 100vh; padding: 48px 24px 120px; background: #fff; }
+  section > * { max-width: 560px; margin: 0 auto 24px; }
+  section > h2 { min-height: 3.6em; margin-bottom: 380px; font-size: 32px; font-weight: 400; line-height: 1.2; }
+  #two { color: #f3f1ec; background: #181818; }
+  .cube { position: absolute; z-index: 1; top: 190px; left: calc(50% - 170px); width: 340px; height: 340px; }
+</style>
+<nav class="pill-nav" aria-label="Pages">
+  <a href="#one">One</a>
+  <a href="#two">Two</a>
+  <a href="#three">Three</a>
+</nav>
+<p class="tools"><button type="button" data-start disabled>Start</button> <button type="button" data-stop disabled>Stop</button> <label><input type="checkbox" checked> With the cube</label></p>
+<main class="pill-pages">
+  <section id="one">
+    <h2>The quick brown fox jumps over the lazy dog.</h2>
+    <p>Sphinx of black quartz, judge my vow. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump.</p>
+    <p>The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. Sphinx of black quartz, judge my vow.</p>
+    <p>How vexingly quick daft zebras jump. The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow. See <a href="#further">further</a>.</p>
+    <p>Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump. The quick brown fox jumps over the lazy dog.</p>
+  </section>
+  <section id="two">
+    <h2>Pack my box with five dozen liquor jugs.</h2>
+    <p>How vexingly quick daft zebras jump. The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow.</p>
+    <p id="further">Pack my box with five dozen liquor jugs. Sphinx of black quartz, judge my vow. How vexingly quick daft zebras jump. The quick brown fox jumps over the lazy dog.</p>
+  </section>
+  <section id="three">
+    <h2>Sphinx of black quartz, judge my vow.</h2>
+    <p>How vexingly quick daft zebras jump. Pack my box with five dozen liquor jugs. The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow.</p>
+  </section>
+</main>
+<script type="module">
+  import { startNavigation } from './navigation.js';
+  import { startCube } from './cube.js';
+
+  const main = document.querySelector('.pill-pages');
+  const box = document.querySelector('input');
+  let navigation = null;
+  let cube = null;
+  let holder = null;
+
+  // The cube stays still over the pages: where does the edge of each page cut it?
+  let place = 0;
+  const turn = (at = place) => {
+    place = at;
+    if (!cube) return;
+    const frame = main.getBoundingClientRect();
+    const square = holder.getBoundingClientRect();
+    cube.turn(at, [0, 1, 2].map((i) => [0, 1].map((side) => (((((i - at + 1.5) % 3) + 3) % 3 - 1.5 + side) * frame.width + frame.left - square.left) / square.width)));
+  };
+  const start = () => {
+    if (box.checked) {
+      holder = document.createElement('div');
+      holder.className = 'cube';
+      main.append(holder);
+      try { cube = startCube(holder); } catch (error) { console.warn(error.message); holder.remove(); }
+    }
+    navigation = startNavigation(document.querySelector('.pill-nav'), { loop: true, onMove: turn });
+    turn();
+    toggle();
+  };
+  const stop = () => { navigation.stop(); cube?.stop(); holder?.remove(); navigation = cube = holder = null; toggle(); };
+  addEventListener('resize', () => turn());
+
+  const button = (name) => document.querySelector(`[data-${name}]`);
+  const toggle = () => { button('start').disabled = !!navigation; button('stop').disabled = !navigation; };
+  button('start').onclick = start;
+  button('stop').onclick = stop;
+  box.onchange = () => { if (navigation) { stop(); start(); } };
+  start();
+</script>
+</html>

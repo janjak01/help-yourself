@@ -1,0 +1,108 @@
+/* Navigation, by Simon Regniault. MIT License. */
+.pill-nav {
+  --pill-height: 48px;
+  --pill-width: 0px;
+  --pill-pad: 2px;
+  --pill-ground: #f2f2f2;
+  --pill-hover: #e2e2e2;
+  --pill-case: #fff;
+  --pill-ring: #181818;
+  --pill-quiet: #6f6f6b;
+  --pill-time: 350ms;
+  --pill-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  width: max-content;
+  min-width: var(--pill-width);
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: var(--pill-pad);
+  border-radius: 999px;
+  color: #181818;
+  background: var(--pill-ground);
+  transform-origin: 50% 100%;
+  transition: transform var(--pill-time) var(--pill-ease);
+}
+
+/* Equal cases, as wide as the longest name. */
+.pill-nav:not(.is-running),
+.pill-nav__list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.pill-nav__list { position: relative; }
+
+.pill-nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--pill-height) - 2 * var(--pill-pad));
+  padding: 0 16px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.pill-nav.is-running a:not([aria-selected="true"]) { color: var(--pill-quiet); }
+.pill-nav a:focus-visible { outline: 2px solid; outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .pill-nav a:not([aria-selected="true"]):hover { background: var(--pill-hover); }
+}
+
+/* The white case: it follows the pages. */
+.pill-nav__list::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--count));
+  border-radius: 999px;
+  background: var(--pill-case);
+  box-shadow: inset 0 0 0 1px var(--pill-ring);
+  transform: translateX(calc(100% * var(--at)));
+}
+/* In a loop, the case goes out on one side and comes back on the other: a second one, a whole turn away. */
+.pill-nav.is-round .pill-nav__list { overflow: hidden; border-radius: 999px; }
+.pill-nav.is-round .pill-nav__list::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--count));
+  border-radius: 999px;
+  background: var(--pill-case);
+  box-shadow: inset 0 0 0 1px var(--pill-ring);
+  transform: translateX(calc((100% + 2px) * (var(--at) - var(--count))));
+}
+.pill-nav.is-round a { z-index: 1; }
+
+/* Smaller while one reads down a phone; at the top of a wide screen. */
+@media (max-width: 1023.98px) {
+  .pill-nav.is-small { transform: scale(0.72); }
+}
+@media (min-width: 1024px) {
+  .pill-nav { --pill-height: 32px; top: 16px; bottom: auto; }
+}
+@media (min-width: 1024px) and (pointer: coarse) {
+  .pill-nav { --pill-height: 48px; }
+}
+
+/* The pages: one on top of the other, side by side while they slide. A finger still scrolls the page up and down. */
+.pill-pages.is-running { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 100vh; min-height: 100svh; overflow: clip; touch-action: pan-y; }
+.pill-pages.is-running > * { grid-area: 1 / 1; }
+.pill-pages.is-running > [hidden] { display: none; }
+.pill-pages.is-held { user-select: none; -webkit-user-select: none; }
+/* The hand: open over what slides, closed while it holds it. Links and buttons keep their own. */
+@media (hover: hover) and (pointer: fine) {
+  .pill-pages.is-running { cursor: grab; }
+  .pill-pages.is-pressed, .pill-pages.is-held { cursor: grabbing; }
+}
+.pill-pages > :focus-visible { outline: 2px solid; outline-offset: -4px; }
+
+/* The cube: a square over the pages. It turns, they slide under it. */
+.cube { pointer-events: none; }
+.cube__drawing { display: block; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-nav { transition: none; }
+}
