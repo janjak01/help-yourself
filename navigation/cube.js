@@ -1,14 +1,14 @@
 // Navigation, by Simon Regniault. MIT License.
 //
-// cube.js: an object that turns with the pages. A hollowed cube with a sphere in it, in three matters: points,
+// cube.js: an object that turns with the pages. A hollowed cube with a sphere in it, in three materials: points,
 // contour lines, sections. Optional: navigation.js works without it.
 //
 // Nothing is loaded, nothing is modelled: the form is one formula (FORM), read by the graphics card.
 //   1. the scan: for each pixel, a ray meets the form; its place, its depth, its normal;
-//   2. the matter: lines and edges are found in the scan; the points lie on the form and hide behind it.
+//   2. the material: lines and edges are found in the scan; the points lie on the form and hide behind it.
 // One drawing serves every view of a page. Nothing is drawn while nothing turns.
 
-export const MATTERS = ['points', 'contours', 'sections'];
+export const MATERIALS = ['points', 'contours', 'sections'];
 const TURN = 90;            // degrees from one page to the next
 const STEP = 1.5;           // degrees: the drawing changes by steps this small
 const SIDE = 660;           // px: the drawing
@@ -65,7 +65,7 @@ const SCANNER = `${HEAD}
 const LINES = `${HEAD}
   uniform sampler2D uPlace, uSide;
   uniform mat3 uBack;
-  uniform int uMatter;
+  uniform int uMaterial;
   out vec4 color;
   const ivec2 LAST = ivec2(${SCAN - 1});
   vec4 place(ivec2 at) { return texelFetch(uPlace, clamp(at, ivec2(0), LAST), 0); }
@@ -103,7 +103,7 @@ const LINES = `${HEAD}
     if (p.w > 0.0) {
       vec3 l = place(at - ivec2(1, 0)).xyz, r = place(at + ivec2(1, 0)).xyz, d = place(at - ivec2(0, 1)).xyz, u = place(at + ivec2(0, 1)).xyz;
       vec3 n = side(at).xyz;
-      if (uMatter == 1) {
+      if (uMaterial == 1) {
         const vec3 up = vec3(0.30, 1.0, 0.18) / 0.052;
         float lit = clamp(dot(n * uBack, normalize(vec3(-0.55, 0.62, 0.56))), 0.0, 1.0);
         lines = cuts(dot(p.xyz, up), dot(l, up), dot(r, up), dot(d, up), dot(u, up), 1.35) * (0.27 + 0.73 * pow(lit, 1.1));
@@ -112,12 +112,12 @@ const LINES = `${HEAD}
         lines = max(lines, 0.75 * cuts(p[i] / s - 0.5, l[i] / s, r[i] / s, d[i] / s, u[i] / s, 1.0));
       }
     }
-    return max(lines, uMatter == 1 ? 0.55 * edge : edge);
+    return max(lines, uMaterial == 1 ? 0.55 * edge : edge);
   }
   void main() {
     ivec2 at = ivec2(gl_FragCoord.xy) * 2;
     float a = 0.25 * (ink(at) + ink(at + ivec2(1, 0)) + ink(at + ivec2(0, 1)) + ink(at + ivec2(1, 1)));
-    color = vec4(uMatter == 1 ? vec3(0.902, 0.902, 0.882) : vec3(0.094), 1.0) * a;
+    color = vec4(uMaterial == 1 ? vec3(0.902, 0.902, 0.882) : vec3(0.094), 1.0) * a;
   }`;
 const POINT = `${HEAD}
   in vec4 aPoint;        // its place on the form, and its rank: the lowest show first
@@ -257,10 +257,10 @@ function studio() {
       work = !yes && watchers.size && cloud.found < POINTS * DARKEST - 1 ? requestAnimationFrame(grow) : 0;
     },
     get lost() { return gl.isContextLost(); },
-    /** The cube at a step of its turn, in a matter: the canvas above. */
-    draw(step, matter) {
-      if (drawn === `${step} ${matter}`) return;
-      drawn = `${step} ${matter}`;
+    /** The cube at a step of its turn, in a material: the canvas above. */
+    draw(step, material) {
+      if (drawn === `${step} ${material}`) return;
+      drawn = `${step} ${material}`;
       gl.disable(gl.BLEND);
       if (scanned !== step) {
         scanned = step;
@@ -276,13 +276,13 @@ function studio() {
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, SIDE, SIDE);
-      const p = matter ? lines : points;
+      const p = material ? lines : points;
       gl.useProgram(p.made);
       gl.uniform1i(p.uPlace, 0);
       gl.uniformMatrix3fv(p.uBack, false, back);
-      if (matter) {
+      if (material) {
         gl.uniform1i(p.uSide, 1);
-        gl.uniform1i(p.uMatter, matter);
+        gl.uniform1i(p.uMaterial, material);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       } else {
         gl.clearColor(0, 0, 0, 0);
@@ -315,7 +315,7 @@ export function startCube(element) {
   const ctx = canvas.getContext('2d');
   let shown = '';
   let asked = null;
-  const again = () => { if (asked && asked[1].some(([left, right], i) => i % MATTERS.length === 0 && right > 0 && left < 1)) { shown = ''; turn(...asked); } };
+  const again = () => { if (asked && asked[1].some(([left, right], i) => i % MATERIALS.length === 0 && right > 0 && left < 1)) { shown = ''; turn(...asked); } };
   const turn = (at, spans) => {
       asked = [at, spans];
       const step = Math.round(at * TURN / STEP);
@@ -325,7 +325,7 @@ export function startCube(element) {
       shown = now;
       ctx.clearRect(0, 0, SIDE, SIDE);
       for (const [i, left, right] of parts) {
-        mine.draw(step, i % MATTERS.length);
+        mine.draw(step, i % MATERIALS.length);
         ctx.drawImage(mine.canvas, left, 0, right - left, SIDE, left, 0, right - left, SIDE);
       }
   };

@@ -2,7 +2,7 @@
 
 A few pages in one. One goes from page to page with the pill, or by sliding: the page follows the finger or the mouse, and the white case of the pill follows the page. On a phone the pill sits at the bottom, shrinks while one reads down and grows back when one scrolls up.
 
-With it, if you like, a hollow cube that turns a quarter each time the page changes, in a different matter on each page: points, contour lines on black, sections. The edge of the page cuts it in two.
+With it, if you like, a hollow cube that turns a quarter each time the page changes, in a different material on each page: points, contour lines on black, sections. The edge of the page cuts it in two.
 
 ## Use it
 
@@ -55,7 +55,7 @@ cube.turn(0.4, [[-1, 0.3], [0.3, 1.6], [1.6, 3]]);  // the place, and for each p
 cube.stop();
 ```
 
-There is no model and no image to load: the form is one formula, at the top of `cube.js`. Change it, and the three matters follow. It is only drawn while it turns. Its points are found a few thousandths of a second at a time: they come out little by little, and the page does not wait for them.
+There is no model and no image to load: the form is one formula, at the top of `cube.js`. Change it, and the three materials follow. It is only drawn while it turns. Its points are found a few thousandths of a second at a time: they come out little by little, and the page does not wait for them.
 
 ## Keyboard, reduced motion, no JavaScript
 
