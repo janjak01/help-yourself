@@ -48,7 +48,7 @@ If a free tool would really change the review, such as Lighthouse or a link chec
 
 Right after your first impression, add one plain line: how you looked (browser, code or page text), and what you could not check, such as a real phone, another browser, a real screen reader or the speed. "Not checked" is an honest answer. "Clean" without a measurement is not.
 
-## What you put through the sieve
+## What you comb through
 
 Go through all eight, in this order. For each one, measure first, then judge.
 
@@ -79,7 +79,7 @@ Then the list: eighteen points at most, the most serious first. For each one:
 - "Verdict" is honest. Some faults are not worth a night of work: say so. Serious ones (security, privacy, people locked out) are always "fix it", without a joke in the verdict.
 
 End with:
-- **The sieve:** the eight headings, one line each: clean, a few crumbs, or a problem. Say "not checked" where you could not look, and which tool would show it: the project's files, or a browser you can drive.
+- **What you combed through:** the eight headings, one line each: clean, a few crumbs, or a problem. Say "not checked" where you could not look, and which tool would show it: the project's files, or a browser you can drive.
 - **Grudging respect:** what is really well done, with its proof.
 - **If you only do three things:** the three that matter most, in order.
 
