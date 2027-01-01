@@ -23,7 +23,7 @@ const FRAGMENT = `#version 300 es
   uniform vec3 uInk;
   out vec4 color;
 
-  // The radius of a dot, in pitches. y: the height of its centre, from 0 (top) to 1.
+  // The radius of a dot, in pitches. y: the height of its center, from 0 (top) to 1.
   float dotAt(float y) {
     if (uEffect == 0) return clamp(uK * 2.0 - (1.0 - y), 0.0, 1.0) * 0.74;
     if (uEffect == 1) {
@@ -38,9 +38,9 @@ const FRAGMENT = `#version 300 es
     vec2 at = vec2(gl_FragCoord.x, uSize.y * uRatio - gl_FragCoord.y) / uRatio;
     float ink = 0.0;
     for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-      vec2 centre = (floor(at / uPitch) + vec2(i, j) + 0.5) * uPitch;
-      float r = dotAt(centre.y / uSize.y) * uPitch;
-      if (r > 0.08) ink = max(ink, clamp(0.5 + (r - distance(at, centre)) * uRatio, 0.0, 1.0));
+      vec2 center = (floor(at / uPitch) + vec2(i, j) + 0.5) * uPitch;
+      float r = dotAt(center.y / uSize.y) * uPitch;
+      if (r > 0.08) ink = max(ink, clamp(0.5 + (r - distance(at, center)) * uRatio, 0.0, 1.0));
     }
     vec2 uv = at / uSize - 0.5;
     vec3 from = texture(uFrom, uv * uFromFit + 0.5).rgb;

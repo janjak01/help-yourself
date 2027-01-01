@@ -18,12 +18,12 @@ Give it an image: it becomes a drawing made of fine points. The mouse or a finge
 </script>
 ```
 
-Keep the two `.js` files together: `dot-drawing.js` imports `stipple.js`. The points take the CSS `color` of the button. The example lets a visitor choose or drop an image: copy it from [`index.html`](index.html).
+`teapot.jpg` stands for an image of yours: there is none in this folder. Keep the two `.js` files together: `dot-drawing.js` imports `stipple.js`. The points take the CSS `color` of the button. The example lets a visitor choose or drop an image: copy it from [`index.html`](index.html).
 
 ## Which image?
 
 1. **One subject, on a plain or transparent background.** An object, a logo, a silhouette, a drawing. The background goes away by itself, even a wall unevenly lit by a flash, and the subject fills the frame.
-2. **Clear shapes and side light.** A face close to the camera works, even in a photo that is too dark: the contrast is set for you. A busy landscape stays recognisable, no more: crop it first.
+2. **Clear shapes and side light.** A face close to the camera works, even in a photo that is too dark: the contrast is set for you. A busy landscape stays recognizable, no more: crop it first.
 3. **Few details, and large.** Points are about 1 px apart in the dark areas: small text turns into dust, and a panorama or a ladder is only as fine as its short side.
 
 ## Settings
@@ -46,7 +46,7 @@ The dandelion of the example is drawn that way, by [`dandelion.js`](dandelion.js
 
 | | |
 |---|---|
-| `use(image)` | Draws another image: a `File`, a `Blob`, an `<img>` or a canvas. Returns a promise. It rejects with a `reason`: `'unreadable'` (not an image this browser can read) or `'empty'` (one flat colour). The former drawing stays |
+| `use(image)` | Draws another image: a `File`, a `Blob`, an `<img>` or a canvas. Returns a promise. It rejects with a `reason`: `'unreadable'` (not an image this browser can read) or `'empty'` (one flat color). The former drawing stays |
 | `collapse()` | Makes the drawing fall without a press. Resolves once it is whole again |
 | `gather(seconds)` | Brings every point home softly, wherever it is |
 | `rest()`, `wake()` | Holds everything as it is: nothing is computed nor drawn. Then goes on |
@@ -73,10 +73,10 @@ Enter or Space makes the drawing fall, as a press does. Brushing needs a mouse o
 - Images are reduced to 1600 px when they are opened.
 - A subject as pale as its background keeps a fine line of points along its edge. On a noisy background, its palest edges may still go with it.
 - An uneven background goes away only if it surrounds at least half of the picture in one piece: the sky of a landscape stays.
-- Something in the subject that has exactly the colour of the background becomes a hole. `background: 'keep'` avoids it.
+- Something in the subject that has exactly the color of the background becomes a hole. `background: 'keep'` avoids it.
 - Needs WebGL. Without it, the drawing is shown still, without points.
 - Chrome keeps 16 WebGL canvases alive at a time. Past that, the oldest one goes blank.
 
 ## Tested
 
-Chrome on a Mac, at phone and desktop widths. Not tried in Safari, in Firefox, or on a real phone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone.

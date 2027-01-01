@@ -1,6 +1,6 @@
 // Photocopier, by Simon Regniault. MIT License.
 //
-// The light meter: which greys of the original become black and white.
+// The light meter: which grays of the original become black and white.
 
 const WIDE = 36;
 const HIGH = 48;
@@ -20,27 +20,27 @@ export function exposure(picture, [width, height], tall) {
   const pixels = meter.getImageData(0, 0, WIDE, HIGH).data;
   meter.clearRect(0, 0, WIDE, HIGH);
 
-  const greys = new Float32Array(256);
+  const grays = new Float32Array(256);
   let total = 0;
   for (let i = 0; i < WIDE * HIGH; i += 1) {
     const x = (i % WIDE) - WIDE / 2 + 0.5;
     const y = (Math.floor(i / WIDE) - HIGH / 2 + 0.5) / tall;
     const weight = Math.hypot(x, y) < 12.5 ? 3 : 1;
-    greys[(54 * pixels[4 * i] + 183 * pixels[4 * i + 1] + 19 * pixels[4 * i + 2]) >> 8] += weight;
+    grays[(54 * pixels[4 * i] + 183 * pixels[4 * i + 1] + 19 * pixels[4 * i + 2]) >> 8] += weight;
     total += weight;
   }
-  const grey = (share) => {
+  const gray = (share) => {
     let left = total * share;
     for (let i = 0; i < 256; i += 1) {
-      left -= greys[i];
+      left -= grays[i];
       if (left <= 0) return i;
     }
     return 255;
   };
 
   // A flat original stays flat: the range never gets narrower than 78.
-  const dark = grey(0.055);
-  const light = grey(0.95);
+  const dark = gray(0.055);
+  const light = gray(0.95);
   const span = Math.max(78, light - dark);
   const floor = Math.max(-24, Math.min(276 - span, (dark + light - span) / 2));
   return [floor / 255, (floor + span) / 255];

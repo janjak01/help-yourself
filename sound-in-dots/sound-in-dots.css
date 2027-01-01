@@ -1,0 +1,18 @@
+/* Sound in Dots, by Simon Regniault. MIT License. */
+/* The frame of the drawing. Its points take its CSS color. Up and down, a finger still scrolls the page. */
+.sound-in-dots {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--sound-in-dots-ratio, 16 / 9);
+}
+.sound-in-dots.is-running > audio { display: none; }
+.sound-in-dots__points {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.sound-in-dots__points.is-over { cursor: pointer; }
+.sound-in-dots__points:focus-visible { outline: 2px solid; outline-offset: 4px; }

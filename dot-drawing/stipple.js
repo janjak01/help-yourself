@@ -2,7 +2,7 @@
 //
 // stipple.js: from an image to points, the way an engraver would do it.
 //
-// 1. A plain background is recognised and removed, even unevenly lit (a wall
+// 1. A plain background is recognized and removed, even unevenly lit (a wall
 //    in the light of a flash); transparency is kept.
 // 2. The contrast is set from the subject alone, and contours are redrawn.
 // 3. Fine dots are laid down: almost touching where the image is dark, almost
@@ -53,21 +53,21 @@ const sheet = (width, height, paint) => {
 
 /* ---------- From the image to the points ---------- */
 
-/** The points of an image (a canvas) shown in a frame: [x, y, size], in px; size: 1 for a middle grey. */
+/** The points of an image (a canvas) shown in a frame: [x, y, size], in px; size: 1 for a middle gray. */
 export function stipple(image, { width, height, grain, many = 1, background, darkness }) {
   const found = lookAt(image, background);
   const { box } = found;
 
-  // The subject, whole and centred in the frame.
+  // The subject, whole and centered in the frame.
   const fit = Math.min(width / box.width, height / box.height);
   const w = box.width * fit;
   const h = box.height * fit;
-  const cell = Math.max(1.3 / Math.sqrt(many), Math.sqrt((w * h) / (200000 * many)));       // px: the greys are read this finely
+  const cell = Math.max(1.3 / Math.sqrt(many), Math.sqrt((w * h) / (200000 * many)));       // px: the grays are read this finely
   const cols = Math.max(2, Math.round(w / cell));
   const rows = Math.max(2, Math.round(h / cell));
   const small = sheet(cols, rows, (ctx) => ctx.drawImage(image, box.x, box.y, box.width, box.height, 0, 0, cols, rows));
   const ink = tones(small.getContext('2d').getImageData(0, 0, cols, rows).data, cols, rows, found);
-  // From a grey to a number of dots: those that overlap darken less and less, the darkest places need many more.
+  // From a gray to a number of dots: those that overlap darken less and less, the darkest places need many more.
   let sum = 0;
   for (let k = 0; k < ink.length; k += 1) {
     if (ink[k] && darkness !== 1) ink[k] **= 1 / darkness;
@@ -87,10 +87,10 @@ const far = (p, k, c) => Math.hypot(p[k] - c[0], p[k + 1] - c[1], p[k + 2] - c[2
 
 /* ---------- The background ---------- */
 
-// A background unevenly lit is a colour that changes slowly: a surface of the first degree, then of the second.
+// A background unevenly lit is a color that changes slowly: a surface of the first degree, then of the second.
 const TERMS = 6;
 const terms = (x, y, degree, t) => { t[0] = 1; t[1] = x; t[2] = y; if (degree > 1) { t[3] = x * x; t[4] = x * y; t[5] = y * y; } return t; };
-// The surface that passes closest to these cells (their ranks): least squares, the three colours at once.
+// The surface that passes closest to these cells (their ranks): least squares, the three colors at once.
 function surface(p, cols, rows, cells, degree) {
   const n = degree > 1 ? TERMS : 3;
   const m = Array.from({ length: n }, () => new Float64Array(n + 3));
@@ -118,7 +118,7 @@ function surface(p, cols, rows, cells, degree) {
   };
 }
 
-// The edges are not of one colour: is it the same wall, lit unevenly? First the plane that most of them share, then the
+// The edges are not of one color: is it the same wall, lit unevenly? First the plane that most of them share, then the
 // surface it becomes as the wall is followed inside the picture. Null if there is none.
 function uneven(p, cols, rows, edge, reach) {
   const random = mulberry(3);
@@ -182,13 +182,13 @@ function lookAt(image, background) {
   let ground = null;
   if (!cut) {
     if (background === 'keep') return whole;
-    // The colour of the edges, if most of them share one.
+    // The color of the edges, if most of them share one.
     const edge = [];
     for (let j = 0; j < rows; j += 1) for (let i = 0; i < cols; i += 1) if (i < 2 || j < 2 || i >= cols - 2 || j >= rows - 2) edge.push(4 * (j * cols + i));
     const middle = [0, 1, 2].map((c) => edge.map((k) => p[k + c]).sort((a, b) => a - b)[edge.length >> 1]);
-    // (In a dark photo every colour is close to every other: the tolerance follows the contrast.)
-    const greys = Float32Array.from({ length: p.length / 4 }, (_, i) => light(p, 4 * i)).sort();
-    const contrast = greys[Math.floor(0.98 * greys.length)] - greys[Math.floor(0.02 * greys.length)];
+    // (In a dark photo every color is close to every other: the tolerance follows the contrast.)
+    const grays = Float32Array.from({ length: p.length / 4 }, (_, i) => light(p, 4 * i)).sort();
+    const contrast = grays[Math.floor(0.98 * grays.length)] - grays[Math.floor(0.02 * grays.length)];
     middle.reach = Math.min(1, Math.max(0.12, contrast / 0.6));
     const near = edge.map((k) => far(p, k, middle)).filter((d) => d < 0.09 * middle.reach).sort((a, b) => a - b);
     const plain = near.length >= (light(middle, 0) < 0.4 ? 0.85 : 0.62) * edge.length;
@@ -248,8 +248,8 @@ function subject(p, cols, rows, ground, part = [0, 0, 1, 1]) {
     if (i >= cols) take(i - cols, i);
     if (i < cols * (rows - 1)) take(i + cols, i);
   }
-  // The same colour inside the subject: the hole of a letter, the gap of a ladder.
-  if (wall) dust(mask, cols, rows);        // (in front of an uneven wall, nothing inside: a face often has its grey)
+  // The same color inside the subject: the hole of a letter, the gap of a ladder.
+  if (wall) dust(mask, cols, rows);        // (in front of an uneven wall, nothing inside: a face often has its gray)
   else for (let i = 0; i < mask.length; i += 1) if (mask[i]) mask[i] = smooth(0.35 * same, same, away(i));
   return mask;
 }
@@ -285,7 +285,7 @@ function tones(p, cols, rows, { cut, ground, part }) {
   inside.sort((a, b) => a - b);
   const at = (q) => inside[Math.min(inside.length - 1, Math.floor(q * inside.length))];
   const free = cut || !!ground;
-  // Flat shapes in a few colours (a logo, a poster) keep their own greys; a photo is stretched.
+  // Flat shapes in a few colors (a logo, a poster) keep their own grays; a photo is stretched.
   const bins = new Array(25).fill(0);
   for (const v of inside) bins[Math.round(24 * v)] += 1;
   const few = bins.sort((a, b) => b - a).slice(0, 5).reduce((a, b) => a + b, 0) > 0.88 * inside.length;
@@ -293,7 +293,7 @@ function tones(p, cols, rows, { cut, ground, part }) {
 
   if (!free && high - low < 0.03) return new Float32Array(n);   // (a blank picture)
 
-  // One flat colour, whatever it is: a logo, a silhouette. Full ink.
+  // One flat color, whatever it is: a logo, a silhouette. Full ink.
   if (free && at(0.9) - at(0.1) < 0.1) return mask.map((m) => 0.94 * m);
 
   // Mostly light flat shapes, cut out or on a dark ground: white must become ink.
@@ -309,7 +309,7 @@ function tones(p, cols, rows, { cut, ground, part }) {
   const around = blur(T, cols, rows, Math.round(size * 0.07), mask);
   T = T.map((v, i) => clamp(v + 0.45 * (v - around[i])));
 
-  // The exposure: brought to the same mean grey, for a dark photo as for a light one.
+  // The exposure: brought to the same mean gray, for a dark photo as for a light one.
   let sum = 0;
   let weight = 0;
   for (let i = 0; i < n; i += 1) { sum += mask[i] * (1 - T[i]); weight += mask[i]; }
@@ -320,15 +320,15 @@ function tones(p, cols, rows, { cut, ground, part }) {
   const near = blur(T, cols, rows, 1);
   const wide = blur(T, cols, rows, Math.max(2, Math.round(size / 160)));
   const lines = T.map((v, i) => smooth(0.035, 0.16, wide[i] - 0.5 * (near[i] + v)));
-  // (A busy picture has contours everywhere: they are held back, the greys speak.)
+  // (A busy picture has contours everywhere: they are held back, the grays speak.)
   const busy = lines.reduce((total, v) => total + v, 0) / weight;
   const strength = free ? 0.8 : 0.8 * Math.min(1, 0.05 / Math.max(0.001, busy));
   // Where the edge of the subject is as light as what surrounds it, nothing would say where it ends: a fine line of dots.
   const full = free ? blur(mask, cols, rows, Math.max(1, Math.round(size / 260))) : null;
   const rim = (i) => 0.42 * mask[i] * smooth(0.12, 0.42, 1 - full[i]);
   return T.map((v, i) => {
-    const grey = (1 - v) ** gamma;
-    let tone = 0.65 * grey + 0.35 * smooth(0.02, 1.02, grey);
+    const gray = (1 - v) ** gamma;
+    let tone = 0.65 * gray + 0.35 * smooth(0.02, 1.02, gray);
     tone *= smooth(0.02, 0.1, tone);
     let ink = tone + (1 - tone) * strength * lines[i];
     if (free) return Math.max(ink, 0.05, rim(i)) * mask[i];
@@ -364,14 +364,14 @@ function blur(values, cols, rows, radius, mask) {
 }
 
 // The dots. First as many as each place needs: the number still owed is handed to the next cells (error diffusion, in
-// alternate directions). Then each dot pushes away those that are too close for the grey of the place: the rows of the
+// alternate directions). Then each dot pushes away those that are too close for the gray of the place: the rows of the
 // cells go, what is left is an even grain, without any direction.
 function scatter(ink, cols, rows, gap, [w, h], left, top) {
   const random = mulberry(7);
   const step = 0.78 * gap;
   const [across, down] = [Math.max(2, Math.round(w / step)), Math.max(2, Math.round(h / step))];
   const [sx, sy] = [cols / w, rows / h];
-  // The grey anywhere, between the cells where it is known.
+  // The gray anywhere, between the cells where it is known.
   const at = (x, y) => {
     const [u, v] = [Math.min(cols - 1.001, Math.max(0, x * sx - 0.5)), Math.min(rows - 1.001, Math.max(0, y * sy - 0.5))];
     const [i, j] = [u | 0, v | 0];
@@ -386,10 +386,10 @@ function scatter(ink, cols, rows, gap, [w, h], left, top) {
     const way = j % 2 ? -1 : 1;
     for (let c = 0; c < across; c += 1) {
       const i = way > 0 ? c : across - 1 - c;
-      const grey = at((i + 0.5) * step, (j + 0.5) * step);
-      const some = grey > 0.004;
-      const owed = grey * share + row[i + 1];
-      const put = some && owed > 0.5 + (1 - 0.5 * grey) * (random() - 0.5) ? 1 : 0;
+      const gray = at((i + 0.5) * step, (j + 0.5) * step);
+      const some = gray > 0.004;
+      const owed = gray * share + row[i + 1];
+      const put = some && owed > 0.5 + (1 - 0.5 * gray) * (random() - 0.5) ? 1 : 0;
       const error = some ? owed - put : 0;
       row[i + 1 + way] += error * 0.4375;
       below[i + 1 - way] += error * 0.1875;
@@ -398,12 +398,12 @@ function scatter(ink, cols, rows, gap, [w, h], left, top) {
       if (!put) continue;
       X.push((i + random()) * step);
       Y.push((j + random()) * step);
-      V.push(grey);
+      V.push(gray);
     }
     [row, below] = [below, row.fill(0)];
   }
 
-  // The dots of each square of 3 gaps, as chains: a dot looks at its neighbours only.
+  // The dots of each square of 3 gaps, as chains: a dot looks at its neighbors only.
   const n = X.length;
   const side = 3 * gap;
   const [wide, high] = [Math.ceil(w / side) + 1, Math.ceil(h / side) + 1];

@@ -70,4 +70,4 @@ The links become tabs: one stop with Tab, then the arrow keys, Home and End. The
 
 ## Tested
 
-Chrome on a Mac, at phone and desktop widths. Not tried in Safari, in Firefox, or on a real phone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone.

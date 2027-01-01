@@ -11,13 +11,15 @@
   .dot-drawing { margin: 24px 0; }
   @media (max-width: 767px) { .dot-drawing { --dot-drawing-ratio: 1; } }
   .is-over .dot-drawing { outline: 1px dashed #6f6f6b; outline-offset: 4px; }
-  .pick { display: inline-flex; align-items: center; border: 1px solid #0a0a0a; border-radius: 22px; cursor: pointer; }
+  .tools button, .pick { border: 0; border-radius: 22px; background: #f2f2f2; color: #0a0a0a; cursor: pointer; }
+  .tools button:disabled { color: #6f6f6b; cursor: default; }
+  .pick { display: inline-flex; align-items: center; }
   .pick:focus-within { outline: 2px solid; outline-offset: 2px; }
   .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .note { color: #6f6f6b; }
 </style>
 <p class="tools"><button type="button" data-start disabled>Start</button> <button type="button" data-stop disabled>Stop</button></p>
-<button type="button" class="dot-drawing" aria-label="A dandelion clock, in points. Press to make it fall."></button>
+<button type="button" class="dot-drawing" aria-label="A dandelion gone to seed, in points. Press to make it fall."></button>
 <p><label class="pick"><input type="file" accept="image/*">Drop your image</label></p>
 <p class="note" role="status">A portrait or an object on a light background works best. The image stays on your device.</p>
 <script type="module">
@@ -30,7 +32,7 @@
   const quiet = status.textContent;
   const messages = {
     unreadable: 'This file cannot be read as an image. Try a JPEG, a PNG or an SVG.',
-    empty: 'There is nothing to draw in this image: it is one flat colour.',
+    empty: 'There is nothing to draw in this image: it is one flat color.',
   };
   let drawing = null;
 

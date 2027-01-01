@@ -3,7 +3,7 @@
 // cube.js: an object that turns with the pages. A hollowed cube with a sphere in it, in three materials: points,
 // contour lines, sections. Optional: navigation.js works without it.
 //
-// Nothing is loaded, nothing is modelled: the form is one formula (FORM), read by the graphics card.
+// Nothing is loaded, nothing is modeled: the form is one formula (FORM), read by the graphics card.
 //   1. the scan: for each pixel, a ray meets the form; its place, its depth, its normal;
 //   2. the material: lines and edges are found in the scan; the points lie on the form and hide behind it.
 // One drawing serves every view of a page. Nothing is drawn while nothing turns.
@@ -170,7 +170,7 @@ function sow(budget) {
       d = form(x, y, z);
     }
     if (Math.abs(d) > 0.003) continue;
-    // The rank is drawn, not counted: a cloud half found already has all its greys, only lighter.
+    // The rank is drawn, not counted: a cloud half found already has all its grays, only lighter.
     points.set([x, y, z, DARKEST * next()], 4 * k);
     k += 1;
   }

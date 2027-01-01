@@ -1,12 +1,12 @@
 // Photocopier, by Simon Regniault. MIT License.
 //
-// photocopier.js: a scanner. The original stays on the glass, in its colours.
+// photocopier.js: a scanner. The original stays on the glass, in its colors.
 // A bar goes down over it, and the copy comes out beside it, row after row, at
 // the same pace. What moves meanwhile comes out bent. The copy is inked with
 // dots, lines or raw toner, always in black and white.
 //
 // The glass is a plain canvas: the photo or the camera, and nothing else. Two
-// textures make the copy: the plate, one grey value per pixel, written once as
+// textures make the copy: the plate, one gray value per pixel, written once as
 // the bar passes; and the sheet, inked from the plate each time it is drawn.
 // So the finish can change after the scan.
 //
@@ -60,7 +60,7 @@ export function startCopier(element, { width = 1600, duration = 2.6, finish = 'd
 
   let state = 'empty';
   let source = null;      // { picture, size, mirror, camera, exact, scale, turn, tone }
-  let range = null;       // the darkest and lightest greys of the original
+  let range = null;       // the darkest and lightest grays of the original
   let measured = 0;
   let pose = [0, 0, 0];   // x and y in widths of the sheet, angle in radians
   let laid = pose;        // where it was put, by code or by the hand: every scan starts from there
@@ -137,7 +137,7 @@ export function startCopier(element, { width = 1600, duration = 2.6, finish = 'd
     if (!source.camera) gl.generateMipmap(gl.TEXTURE_2D);
   };
 
-  // The original into the plate, in grey: all of it, or only the rows the bar
+  // The original into the plate, in gray: all of it, or only the rows the bar
   // has just crossed. Inside those rows, the pose slides from one frame to the
   // next: a bend, not a staircase.
   const develop = (top, bottom, from) => {
@@ -205,7 +205,7 @@ export function startCopier(element, { width = 1600, duration = 2.6, finish = 'd
     const size = [Math.round(w * ratio), Math.round(h * ratio)];
     if (canvas.width !== size[0] || canvas.height !== size[1]) { [canvas.width, canvas.height] = size; laidOut = ''; }
   };
-  // The original, in its colours, where it was put.
+  // The original, in its colors, where it was put.
   const lay = () => {
     if (!glass || !box?.width) return;
     const now = source ? `${request} ${pose.join(' ')} ${box.left} ${box.width}` : 'nothing';
@@ -268,7 +268,7 @@ export function startCopier(element, { width = 1600, duration = 2.6, finish = 'd
   };
   const measure = (now) => {
     measured = now;
-    if (source.exact) { range = [0, 0]; return; }   // its own greys
+    if (source.exact) { range = [0, 0]; return; }   // its own grays
     const next = exposure(source.picture, source.size, TALL);
     // The camera adjusts softly, or the picture would flicker.
     range = range ? range.map((v, i) => 0.82 * v + 0.18 * next[i]) : next;
@@ -503,9 +503,9 @@ export function startCopier(element, { width = 1600, duration = 2.6, finish = 'd
   say('empty');
 
   return {
-    /** Puts an image on the glass: an <img>, a canvas, an ImageBitmap or a File. exact: keep its greys as they are.
+    /** Puts an image on the glass: an <img>, a canvas, an ImageBitmap or a File. exact: keep its grays as they are.
         scale and turn: its size (1 fills the sheet) and its angle.
-        tone: [the grey that prints white, a gamma, the grey that prints black, how crisp the lines are]. */
+        tone: [the gray that prints white, a gamma, the gray that prints black, how crisp the lines are]. */
     useImage,
     /** Asks for the camera. Rejects with an error whose `reason` is 'denied', 'missing' or 'unavailable'. */
     openCamera,

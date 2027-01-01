@@ -13,7 +13,7 @@ const GROUND = 1.35;            // from the press to the way back
 const REACH = 0.17;             // how wide the brush is
 const WEIGHT = 4.2;             // the fall
 const HEAP = 0.13;              // how high the heap is
-const SPRING = [11, 9];         // the pull of a point towards its place: at least, and by chance on top
+const SPRING = [11, 9];         // the pull of a point toward its place: at least, and by chance on top
 const BRAKE = 5.4;
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
@@ -382,10 +382,13 @@ export function startDotDrawing(element, { draw, grain = 0, density = 1, darknes
   };
 }
 
-// Any CSS colour, as three numbers between 0 and 1.
+// Any CSS color, as three numbers between 0 and 1.
 function rgb(color) {
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.fillStyle = color;
+  // Written back as #rrggbb. Reading a pixel is for the other colors only: some browsers answer with noise.
+  const hex = /^#(..)(..)(..)$/.exec(ctx.fillStyle);
+  if (hex) return hex.slice(1).map((value) => parseInt(value, 16) / 255);
   ctx.fillRect(0, 0, 1, 1);
   return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((value) => value / 255);
 }

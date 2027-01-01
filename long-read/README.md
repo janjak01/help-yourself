@@ -29,7 +29,7 @@ What a long text needs around it:
 
   const reading = startLongRead(document.querySelector('.long-read'));
   // later, to remove everything:
-  reading.stop();
+  // reading.stop();
 </script>
 ```
 
@@ -47,7 +47,7 @@ You write one list of links. The script uses it for both layouts.
 | `address` | `true` | `false`: the chapters do not go into the address of the page |
 | `labels` | English | `contents`, `resume` (with `{title}`), `link`, `close` |
 
-`forget()` erases the bookmark. In CSS: `--long-read-top` if a header already sticks to the top, `--long-read-ground` for the colour behind the bar.
+`forget()` erases the bookmark. In CSS: `--long-read-top` if a header already sticks to the top, `--long-read-ground` for the color behind the bar.
 
 ## Keyboard, reduced motion, no JavaScript
 
@@ -62,4 +62,4 @@ Plain links, a real button with `aria-expanded`, `aria-current` on the chapter b
 
 ## Tested
 
-Chrome on a Mac, at phone and desktop widths. Not tried in Safari, in Firefox, or on a real phone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone.

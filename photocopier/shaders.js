@@ -1,6 +1,6 @@
 // Photocopier, by Simon Regniault. MIT License.
 //
-// The two steps of a copy: DEVELOP turns the original into greys, SHEET inks them.
+// The two steps of a copy: DEVELOP turns the original into grays, SHEET inks them.
 
 export const VERTEX = `#version 300 es
 out vec2 uv;
@@ -13,13 +13,13 @@ export const DEVELOP = `#version 300 es
 precision highp float;
 in vec2 uv;
 uniform sampler2D uSource;
-uniform vec2 uCrop, uRange, uRows;   // the part of the original that fits, its greys (0, 0: as they are), the rows in light
+uniform vec2 uCrop, uRange, uRows;   // the part of the original that fits, its grays (0, 0: as they are), the rows in light
 uniform vec3 uFrom, uTo;             // the pose at the first and at the last of those rows
 uniform float uMirror, uScale;       // the size of the original on the glass: 1 fills it
-uniform vec4 uTone;                  // the grey that becomes white, a gamma, the grey that becomes black, how crisp (1, 1, 0, 0: as it is)
+uniform vec4 uTone;                  // the gray that becomes white, a gamma, the gray that becomes black, how crisp (1, 1, 0, 0: as it is)
 out vec4 color;
 
-float grey(vec2 p) { return dot(texture(uSource, p).rgb, vec3(0.2126, 0.7152, 0.0722)); }
+float gray(vec2 p) { return dot(texture(uSource, p).rgb, vec3(0.2126, 0.7152, 0.0722)); }
 
 void main() {
   vec2 st = vec2(uv.x, 1.0 - uv.y);
@@ -30,21 +30,21 @@ void main() {
   q = vec2(c * q.x + s * q.y, c * q.y - s * q.x) / sheet / uScale;
   vec2 p = 0.5 + q * uCrop * vec2(uMirror, 1.0);
 
-  // Beyond the edges of the original: the lid, pale grey. A print whose greys are lifted keeps only very fine dots of it.
+  // Beyond the edges of the original: the lid, pale gray. A print whose grays are lifted keeps only very fine dots of it.
   vec2 edge = abs(p - 0.5);
   if (max(edge.x, edge.y) > 0.5) { color = vec4(vec3(uTone.x < 1.0 ? 0.985 : 0.95), 1.0); return; }
 
-  float v = grey(p);
+  float v = gray(p);
   if (uRange.y > uRange.x) {   // a photo or the camera: a little local contrast, then the range of the original
     vec2 r = 2.25 / vec2(textureSize(uSource, 0));
-    float around = 0.25 * (grey(p + r) + grey(p - r) + grey(p + vec2(r.x, -r.y)) + grey(p + vec2(-r.x, r.y)));
+    float around = 0.25 * (gray(p + r) + gray(p - r) + gray(p + vec2(r.x, -r.y)) + gray(p + vec2(-r.x, r.y)));
     v = clamp((v + 0.45 * (v - around) - uRange.x) / (uRange.y - uRange.x), 0.0, 1.0);
     v = mix(v, smoothstep(0.0, 1.0, v), 0.23);
   }
 
   if (uTone.w > 0.0) {   // the lines of the face come forward: each place against what is around it
     vec2 r = 0.0045 * vec2(1.0, 0.75);
-    v += uTone.w * (v - 0.25 * (grey(p + r) + grey(p - r) + grey(p + vec2(r.x, -r.y)) + grey(p + vec2(-r.x, r.y))));
+    v += uTone.w * (v - 0.25 * (gray(p + r) + gray(p - r) + gray(p + vec2(r.x, -r.y)) + gray(p + vec2(-r.x, r.y))));
   }
   v = pow(clamp((v - uTone.z) / (uTone.x - uTone.z), 0.0, 1.0), uTone.y);
   color = vec4(vec3(v), 1.0);

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sound-in-dots</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="sound-in-dots.css">
+<style>
+  body { margin: 0 auto; max-width: 909px; padding: 24px 32px; font: 15px/1.5 system-ui, sans-serif; color: #0a0a0a; background: #fff; }
+  body.is-dark { color: #e6e6e1; background: #181818; }
+  button, .pick { font: inherit; min-height: 44px; padding: 0 16px; }
+  .sound-in-dots { margin: 24px 0; }
+  @media (max-width: 767px) { .sound-in-dots { --sound-in-dots-ratio: 1; } }
+  .is-over .sound-in-dots { outline: 1px dashed #6f6f6b; outline-offset: 4px; }
+  button, .pick { border: 0; border-radius: 22px; background: #f2f2f2; color: #0a0a0a; cursor: pointer; }
+  button:disabled { color: #6f6f6b; cursor: default; }
+  .pick { display: inline-flex; align-items: center; box-sizing: border-box; }
+  .pick:focus-within { outline: 2px solid; outline-offset: 2px; }
+  .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .note { min-height: 1.5em; }
+</style>
+<p><button type="button" data-start disabled>Start</button> <button type="button" data-stop disabled>Stop</button> <button type="button" data-dark>Light or dark</button></p>
+<div class="sound-in-dots"><audio src="machine-room.m4a" controls preload="none"></audio></div>
+<p><button type="button" data-listen disabled>Listen</button> <label class="pick"><input type="file" accept="audio/*">Drop your sound</label></p>
+<p class="note" role="status">The sound stays on your device.</p>
+<script type="module">
+  import { startSoundInDots } from './sound-in-dots.js';
+
+  const element = document.querySelector('.sound-in-dots');
+  const input = document.querySelector('.pick input');
+  const status = document.querySelector('[role="status"]');
+  const quiet = status.textContent;
+  const button = (name) => document.querySelector(`[data-${name}]`);
+  let drawing = null;
+
+  const onState = (state) => {
+    button('listen').textContent = state === 'playing' || state === 'loading' ? 'Pause' : 'Listen';
+    status.textContent = state === 'ended' ? 'Touch the column to hear a moment again.' : quiet;
+  };
+  const start = () => { drawing = startSoundInDots(element, { label: 'A disc of dots that follows the sound.', onState }); toggle(); };
+  const stop = () => { drawing.stop(); drawing = null; onState('ready'); toggle(); };
+  const show = async (file) => {
+    if (!file) return;
+    if (!drawing) start();
+    try {
+      await drawing.use(file);
+      status.textContent = file.name;
+    } catch {
+      status.textContent = 'This file has no sound that can be read.';
+    }
+  };
+
+  // A click, a finger or the keyboard; the same file can be chosen twice.
+  input.onchange = () => { show(input.files[0]); input.value = ''; };
+  // Dropped anywhere on the page: a miss must not open the file in the browser.
+  addEventListener('dragover', (event) => { event.preventDefault(); document.body.classList.add('is-over'); });
+  addEventListener('dragleave', (event) => { if (!event.relatedTarget) document.body.classList.remove('is-over'); });
+  addEventListener('drop', (event) => {
+    event.preventDefault();
+    document.body.classList.remove('is-over');
+    show(event.dataTransfer.files[0]);
+  });
+
+  const toggle = () => { for (const [name, off] of [['start', drawing], ['stop', !drawing], ['listen', !drawing]]) button(name).disabled = !!off; };
+  button('start').onclick = start;
+  button('stop').onclick = stop;
+  button('dark').onclick = () => { document.body.classList.toggle('is-dark'); if (drawing) { stop(); start(); } };
+  button('listen').onclick = () => (['playing', 'loading'].includes(drawing.state) ? drawing.pause() : drawing.play());
+  start();
+</script>
+</html>

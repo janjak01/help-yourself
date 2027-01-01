@@ -67,7 +67,7 @@ dots.stop();
 ```
 
 - `'wave'`: a line of dots goes up, the other page is under it. The dots never touch.
-- `'full'`: the dots grow until they hide the page, in the colour you give: that of the next page.
+- `'full'`: the dots grow until they hide the page, in the color you give: that of the next page.
 
 `TIME` has the durations of the example, in seconds. The page that waits is `hidden`. With reduced motion, go straight to `k = 1`.
 
@@ -85,4 +85,4 @@ The two images of the example, dunes and a moon, were computed by code. They are
 
 ## Tested
 
-Chrome on a Mac, at phone and desktop widths. Not tried in Safari, in Firefox, or on a real phone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone.

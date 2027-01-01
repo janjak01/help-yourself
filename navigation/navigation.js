@@ -92,7 +92,7 @@ export function startNavigation(nav, { loop = false, duration = 700, landingTime
   // The address keeps the page; Back works. (address: false, for a frame inside a page.)
   const write = (index, how) => { if (address) history[how](null, '', links[index].hash); };
   const follow = (options) => {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
     const index = target ? panels.findIndex((panel) => panel.contains(target)) : 0;
     if (index < 0) return;
     show(index, options);

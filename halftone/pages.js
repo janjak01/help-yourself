@@ -4,7 +4,7 @@
 // the place of the other.
 //
 //   wave   a line of dots goes up and leaves the other page behind it. They grow without ever touching;
-//   full   the dots grow until they hide everything, in the colour of the next page, which is then there.
+//   full   the dots grow until they hide everything, in the color of the next page, which is then there.
 //
 // The same page can be shown in several places at once (a computer and a phone): draw(k) lays one moment of the
 // movement, k from 0 to 1, and keeps no time of its own.
@@ -40,7 +40,7 @@ export function layDots(element, { pitch = 7 } = {}) {
 
   /**
    * One moment of an effect between two pages (elements). from and to: both visible under the dots during a wave, `to`
-   * only in the part already crossed. ink: the colour of the dots.
+   * only in the part already crossed. ink: the color of the dots.
    */
   const draw = (effect, k, from, to, ink) => {
     const [width, height] = [element.clientWidth, element.clientHeight];

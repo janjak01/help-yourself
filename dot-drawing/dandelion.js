@@ -1,6 +1,6 @@
 // Dot Drawing, by Simon Regniault. MIT License.
 //
-// dandelion.js: the drawing of the example. A clock of 150 seeds, a stem, and five seeds already gone. No image: the
+// dandelion.js: the drawing of the example. A head of 150 seeds, a stem, and five seeds already gone. No image: the
 // points are placed one by one. Any function that gives a list of [x, y] for a width and a height will do.
 
 import { mulberry } from './stipple.js';
@@ -33,7 +33,7 @@ export function dandelion(width, height, many = 1) {
     }
   };
 
-  // The clock: seeds spread evenly on a ball; some have left on the right. Those behind are lighter.
+  // The head: seeds spread evenly on a ball; some have left on the right. Those behind are lighter.
   for (let i = 0; i < 150; i += 1) {
     const z = 1 - 2 * (i + 0.5) / 150;
     const flat = Math.sqrt(1 - z * z);
