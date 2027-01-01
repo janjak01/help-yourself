@@ -81,7 +81,7 @@ Once the column stands, it is a slider: the arrow keys play it five seconds soon
 
 ## Tested
 
-Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Opened on one Android phone too, in Chrome and Firefox. Not tried on a real iPhone.
 
 ## Credit
 

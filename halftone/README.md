@@ -85,4 +85,4 @@ The two images of the example, dunes and a moon, were computed by code. They are
 
 ## Tested
 
-Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Opened on one Android phone too, in Chrome and Firefox. Not tried on a real iPhone.

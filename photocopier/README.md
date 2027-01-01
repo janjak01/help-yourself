@@ -100,4 +100,4 @@ Imaginary portrait, generated with ChatGPT.
 
 ## Tested
 
-Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Not tried on a real phone. The camera was tried with the test image that Chrome can stand in for one, not with a real camera.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Opened on one Android phone too, in Chrome and Firefox. Not tried on a real iPhone. The camera was tried with the test image that Chrome can stand in for one, not with a real camera.
