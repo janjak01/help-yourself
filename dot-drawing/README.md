@@ -79,4 +79,4 @@ Enter or Space makes the drawing fall, as a press does. Brushing needs a mouse o
 
 ## Tested
 
-Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Opened on one Android phone too, in Chrome and Firefox. Not tried on a real iPhone.
+Chrome, Firefox and WebKit (the engine of Safari) on a Mac, at phone and desktop widths. Opened on one Android phone too, in Chrome and Firefox, and on one iPhone 13, in Safari on iOS 18, inside a larger page. No dropped image was tried there.
