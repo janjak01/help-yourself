@@ -29,7 +29,10 @@ export async function openImage(source) {
   }
   try {
     // (An <img> follows the orientation written by phones, and an SVG inside one cannot run code.)
-    if (image instanceof HTMLImageElement) await image.decode();
+    if (image instanceof HTMLImageElement) {
+      await image.decode();
+      await image.decode(); // (After the first one, Safari sometimes still draws an empty picture.)
+    }
     const width = image.naturalWidth || image.width || 800;
     const height = image.naturalHeight || image.height || 800;
     const scale = Math.min(1, KEEP / Math.max(width, height)) * (width < 400 && /svg/.test(source.type || '') ? 3 : 1);

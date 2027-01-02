@@ -44,6 +44,9 @@ export function startCopier(element, { width = 1600, duration = 2.6, finish = 'd
   sheet.setAttribute('aria-hidden', 'true');
   const gl = sheet.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true });
   if (!gl) throw new Error('copier: WebGL2 is not available');
+  // Bare paper until the first copy: an opaque canvas starts black.
+  gl.clearColor(0.98, 0.98, 0.98, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
   place('sheet').append(sheet);
   const glass = place('glass');
   const canvas = document.createElement('canvas');

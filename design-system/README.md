@@ -28,6 +28,16 @@ The grid is a value, not a class:
 }
 ```
 
+## Links
+
+The file styles no link. These are the rules that go with it:
+
+- Under the mouse, a title in the display font changes color, and that is all. A small link changes color and gets an underline.
+- In a sentence, a link is always underlined: color alone is not enough to find it.
+- With the keyboard, every link is underlined, titles included.
+
+The color is `--accent`.
+
 ## Change it
 
 Change the palette at the top of the file. Your styles should read the roles (`--ink`, `--ground`, `--pale`, `--gray`, `--accent`), so a dark area only needs `data-ground="dark"`.
